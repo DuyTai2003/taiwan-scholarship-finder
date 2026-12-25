@@ -1,162 +1,27 @@
-.searchSection {
-  max-width: 1200px;
-  margin: -26px auto 0;
-  padding: 0 24px;
-  position: relative;
-  z-index: 10;
+.search { background:white; padding:16px; box-shadow:0 8px 26px #163d3810,0 2px 5px #163d3808; border-radius:18px; display:grid; grid-template-columns:2.4fr repeat(3,1fr) auto; gap:10px; position:relative; margin-top:-42px; border:1px solid var(--border-light) }
+.field,.dropdown,.search button { display:flex; align-items:center; position:relative; border:1px solid #d6dfdc; border-radius:10px; min-height:49px; min-width:0; color:var(--teal) }
+.field { padding:0 14px; gap:10px }
+.field input,.dropdown select { background:none; border:0; color:var(--navy); height:100%; width:100%; min-width:0; outline:none; font-size:14px }
+.field input::placeholder { color:#687a79 }
+.dropdown select { appearance:none; padding:0 32px 0 14px; text-overflow:ellipsis; font-weight:500 }
+.dropdown svg { position:absolute; right:12px; pointer-events:none }
+.search button { background:var(--light); border:0; width:49px; justify-content:center }
+.search button:hover { background:#d6e9e3 }
+.field:focus-within,.dropdown:focus-within { outline:2px solid var(--teal) }
+@media(max-width:940px){
+  .search { grid-template-columns:repeat(3,minmax(0,1fr)) 49px }
+  .field { grid-column:1/4 }
+  .search button { grid-area:1/4 }
+  .dropdown:nth-of-type(4) { grid-column:3/5 }
 }
+@media(max-width:600px){
+  .search { padding:10px; gap:7px; grid-template-columns:29% 33% 1fr 44px; border-radius:14px }
+  .field,.dropdown,.search button { min-height:44px; border-radius:8px }
+  .field { padding:0 9px; gap:6px }
+  .field input { font-size:16px }
+  .field input::placeholder { font-size:13px }
+  .search button { width:44px }
+  .dropdown select { font-size:12px; padding:0 19px 0 6px }
+  .dropdown svg { width:12px; right:4px }
 
-.searchBox {
-  background: var(--white);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  transition: box-shadow 0.3s;
-}
-
-.searchBox:focus-within {
-  box-shadow: 0 4px 24px rgba(13,27,62,0.12), 0 0 30px rgba(245,166,35,0.15);
-}
-
-.searchRow {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.searchInputWrap {
-  flex: 1;
-  min-width: 200px;
-  position: relative;
-}
-
-.searchIcon {
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 15px;
-  pointer-events: none;
-}
-
-.searchInput, .select {
-  width: 100%;
-  padding: 11px 12px 11px 38px;
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.86rem;
-  color: var(--navy);
-  background: var(--white);
-  transition: border 0.2s, box-shadow 0.2s;
-  outline: none;
-}
-
-.searchInput::placeholder {
-  color: #9CA3AF;
-}
-
-.select {
-  padding-left: 12px;
-  cursor: pointer;
-}
-
-.searchInput:focus, .select:focus {
-  border-color: var(--red);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(232,25,44,0.10);
-}
-
-.searchInput:focus {
-  box-shadow: 0 0 0 3px rgba(232,25,44,0.10), 0 0 20px rgba(245,166,35,0.10);
-}
-
-.filterChips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.chipLabel {
-  font-size: 0.76rem;
-  color: var(--gray);
-  font-weight: 500;
-  margin-right: 4px;
-}
-
-.chip {
-  padding: 5px 12px;
-  border-radius: 20px;
-  border: 1px solid var(--border-light);
-  background: var(--white);
-  font-size: 0.76rem;
-  font-family: inherit;
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--navy);
-  transition: all 0.2s;
-  position: relative;
-  overflow: hidden;
-}
-
-.chip:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(245, 166, 35, 0.08);
-  transform: scale(1.05);
-}
-
-.chip:active {
-  transform: scale(0.95);
-}
-
-.chipActive {
-  background: var(--red);
-  border-color: var(--red);
-  color: white;
-}
-
-/* Autocomplete suggestions dropdown */
-.suggestions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 4px;
-  background: var(--white);
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(13,27,62,0.12);
-  list-style: none;
-  padding: 4px 0;
-  z-index: 20;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.suggestionItem {
-  padding: 9px 14px;
-  font-size: 0.84rem;
-  color: var(--navy);
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.suggestionItem:hover,
-.suggestionItem:focus {
-  background: var(--cream);
-  outline: none;
-}
-
-@media (max-width: 600px) {
-  .searchRow {
-    flex-direction: column;
-  }
 }

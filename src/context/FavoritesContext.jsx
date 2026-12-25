@@ -6,21 +6,20 @@ const FavoritesContext = createContext();
 const STORAGE_KEY = 'scholarshipFavorites';
 
 function loadFavorites() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  const parsed = safeJsonParse(raw, []);
-  // Guard: đảm bảo kết quả là mảng
-  if (!Array.isArray(parsed)) {
-    console.warn('[FavoritesContext] Dữ liệu localStorage không phải mảng, reset về [].');
-    return [];
-  }
-  return parsed;
+  try {
+    const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEY), []);
+    return Array.isArray(parsed) ? [...new Set(parsed.filter(Number.isInteger))] : [];
+  } catch { return []; }
 }
 
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState(loadFavorites);
 
+  const [temporary, setTemporary] = useState(false);
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    } catch { setTemporary(true); }
   }, [favorites]);
 
   const toggleFavorite = (id) => {
@@ -32,7 +31,7 @@ export function FavoritesProvider({ children }) {
   const isFavorite = (id) => favorites.includes(id);
 
   return (
-    <FavoritesContext.Provider value={{ favorites, toggleFavorite, isFavorite }}>
+    <FavoritesContext.Provider value={{ favorites, toggleFavorite, isFavorite, temporary }}>
       {children}
     </FavoritesContext.Provider>
   );

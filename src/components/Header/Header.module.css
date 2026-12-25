@@ -1,83 +1,19 @@
-.header {
-  background: rgba(255, 255, 255, 0.75);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 8px rgba(13,27,62,0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-light);
-}
-
-.headerInner {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 24px;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logoIcon {
-  font-size: 24px;
-}
-
-.logoText {
-  color: var(--navy);
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-
-.logoSub {
-  color: var(--red);
-  font-size: 0.66rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.langSelect {
-  appearance: none;
-  -webkit-appearance: none;
-  background: var(--white);
-  border: 2px solid var(--border-light);
-  color: var(--navy);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 7px 32px 7px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  outline: none;
-  transition: all 0.15s;
-}
-
-.langSelect:hover {
-  background: var(--cream);
-  border-color: var(--gold);
-}
-
-.langSelect:focus {
-  background: var(--white);
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(245,166,35,0.2);
-}
-
-.langSelect option {
-  background-color: var(--white);
-  color: var(--navy);
-}
-
-@media (max-width: 600px) {
-  .headerInner {
-    justify-content: center;
-  }
+.header { background: white; position:sticky; top:0; z-index:5; border-bottom:1px solid #17383610 }
+.bar,.brand,.lang,.bar button { display:flex; align-items:center; gap:9px }
+.bar { height:70px; gap:24px }
+.brand { font-size:21px; font-weight:750; letter-spacing:-.9px; margin-right:auto; text-decoration:none; color:var(--navy) }
+.brand b { color:var(--teal) }
+.bar button, .lang { font-size:14px; font-weight:600; min-height:42px }
+.bar button b { background:var(--light); border-radius:9px; padding:1px 7px; color:var(--teal); font-size:12px }
+.bar button[aria-pressed=true],.bar button:hover { color:#b54930 }
+.lang { position:relative; border-left:1px solid var(--border-light); padding-left:20px; gap:6px }
+.lang select { position:absolute; inset:0; width:100%; opacity:0 }
+.lang:focus-within { outline:2px solid var(--teal) }
+@media(max-width:580px){
+  .bar { height:60px; gap:10px }
+  .brand { font-size:17px; gap:6px }
+  .brand img { width:30px; height:30px }
+  .bar button span,.lang svg:first-child { display:none }
+  .bar button { gap:2px }
+  .lang { padding-left:10px }
 }
