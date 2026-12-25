@@ -9,7 +9,6 @@
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite)](https://vitejs.dev/)
-[![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock)](https://gsap.com/)
 [![i18n](https://img.shields.io/badge/i18n-4%20languages-brightgreen)](#)
 
 [🌐 Live Demo](https://duytai2003.github.io/taiwan-scholarship-finder/) · [📝 Report Bug](https://github.com/DuyTai2003/taiwan-scholarship-finder/issues)
@@ -18,9 +17,20 @@
 
 ## 📸 Preview / 預覽
 
-| 💻 Screenshot 1 | 💻 Screenshot 2 |
-|:---:|:---:|
-| ![Taiwan Scholarship Finder Screenshot 1](./screenshots/screenshot-1.png) | ![Taiwan Scholarship Finder Screenshot 2](./screenshots/screenshot-2.png) |
+![Desktop search](./screenshots/finder-2027.jpg)
+
+[Mobile preview](./screenshots/mobile-2027.jpg)
+
+### Admissions and funding
+
+The fall 2027 update covers NTU (undergraduate), NCKU, NYCU, NCCU and TIGP. The dates describe admissions. Each record links to the admission period and to the provider's funding terms. Older records are retained for reference. A saved ID follows the institution when its entry is updated.
+
+- Add reviewed calls in [rounds.js](./src/data/rounds.js) with a stable ID, source links, review date, funding category, degree levels and all four translations. Keep the original dataset for records without an update.
+- Use Taiwan dates (YYYY-MM-DD) and 24-hour times (HH:mm). An exact cutoff closes the entry at that instant. Date-only entries stay visible until the day ends in Taipei. Applicants should confirm the actual time.
+- Run `npm test` and `npm run build` after editing. The tests use a fixed snapshot date so that old rounds cannot silently roll into the next cycle.
+- Filters are stored in the URL. Bookmarks stay in the current browser. A saved-only URL uses the recipient's bookmarks.
+
+
 
 ---
 
@@ -35,15 +45,12 @@ This project was developed as part of an undergraduate **Computer Science** appl
 ### ✨ Key Features
 
 - 🔍 **Smart Search** — Search by university name, scholarship, organization with unaccent support
-- 🎛️ **Multi-dimensional Filters** — Filter by education level (Associate → PhD), scholarship type (Government/University/Organization), coverage (Full/Partial)
+- Filter by degree, provider, funding and Taiwan admission status. Compare up to three entries.
 - 🌐 **Multilingual (i18n)** — Supports 4 languages: Vietnamese, English, 简体中文, 繁體中文
-- ❤️ **Favorites** — Save favorite scholarships to localStorage with heart animation
+- Save a shortlist in this browser and reopen it from the header.
 - 📄 **Pagination** — Page navigation with goto page, first/last buttons
-- ✨ **Smooth Animations** — GSAP ScrollTrigger parallax, Framer Motion spring animations, Lenis smooth scrolling
-- 🖱️ **Mouse Spotlight** — Mouse-follow radial gradient spotlight effect
 - 📱 **Responsive Design** — Mobile, tablet, and desktop compatible
 - ♿ **Accessible** — ARIA labels, screen-reader support, keyboard navigation
-- 🌙 **Skeleton Loading** — Shimmer animation during data loading
 - ⚠️ **Error Boundary** — Graceful error handling with retry
 
 ### 🏗️ Architecture
@@ -51,22 +58,23 @@ This project was developed as part of an undergraduate **Computer Science** appl
 ```
 src/
 ├── App.jsx                    # Root component + layout orchestration
-├── main.jsx                   # Entry point, Lenis + GSAP init
+├── main.jsx                   # React
 ├── components/
 │   ├── EmptyState/            # No results state with reset button
 │   ├── ErrorBoundary/         # Runtime error catcher
 │   ├── Footer/                # Site footer
 │   ├── Header/                # Sticky header + language switcher
-│   ├── Hero/                  # Hero section + animated counter
-│   ├── MouseSpotlight/        # Mouse-follow spotlight
+│   ├── Hero/                  # Taipei SVG
 │   ├── Pagination/            # Pagination with first/last/jump
 │   ├── ScholarshipGrid/       # Grid layout + scholarship cards
 │   ├── SearchFilters/         # Search bar + multi-filter controls
-│   └── Skeleton/              # Skeleton loading cards
+│   └── Details.jsx            # Compare · So sánh · 比較 · 比较
 ├── context/
 │   ├── FavoritesContext.jsx   # Favorites state (localStorage)
 │   └── LanguageContext.jsx    # Language state + auto-detection
 ├── data/
+│   ├── rounds.js              # 2027
+│   ├── interface.js           # VI · EN · 繁 · 简
 │   ├── i18n.json              # 4-language translation data
 │   └── scholarships.json      # Scholarship dataset
 ├── hooks/
@@ -81,11 +89,7 @@ src/
 |-----------|----------|
 | React 18 | UI Framework |
 | Vite 5 | Ultra-fast build tool |
-| GSAP 3 + ScrollTrigger | Scroll-based animations (scrub, parallax) |
-| Framer Motion 11 | Component animations (spring, gesture) |
-| Lenis | Smooth scrolling with custom easing |
 | CSS Modules | Scoped CSS, no conflicts |
-| Three.js | Reserved for future 3D enhancements |
 
 ### 🚀 Quick Start
 
@@ -116,15 +120,12 @@ Dự án này được phát triển như một phần trong hồ sơ ứng tuy�
 ### ✨ Tính Năng Nổi Bật
 
 - 🔍 **Tìm kiếm thông minh** — Tìm theo tên trường, học bổng, tổ chức với hỗ trợ unaccent search
-- 🎛️ **Bộ lọc đa chiều** — Lọc theo bậc học (Cao đẳng → Tiến sĩ), loại học bổng (Chính phủ/Trường/Tổ chức), mức hỗ trợ (Toàn phần/Một phần)
+- Lọc theo bậc học, đơn vị, mức tài trợ và trạng thái tuyển sinh theo giờ Đài Loan. So sánh tối đa ba mục.
 - 🌐 **Đa ngôn ngữ (i18n)** — Hỗ trợ 4 ngôn ngữ: Tiếng Việt, English, 简体中文, 繁體中文
-- ❤️ **Yêu thích** — Lưu học bổng yêu thích vào localStorage với animation trái tim
+- Lưu danh sách trên trình duyệt và mở lại từ thanh đầu trang.
 - 📄 **Phân trang** — Điều hướng trang với goto page, nút đầu/cuối
-- ✨ **Animation mượt mà** — GSAP ScrollTrigger parallax, Framer Motion spring, Lenis smooth scroll
-- 🖱️ **Mouse Spotlight** — Hiệu ứng spotlight gradient theo chuột
 - 📱 **Responsive** — Tương thích mobile, tablet, desktop
 - ♿ **Accessibility** — ARIA labels, hỗ trợ screen-reader, điều hướng bàn phím
-- 🌙 **Skeleton Loading** — Hiệu ứng shimmer khi đang tải dữ liệu
 - ⚠️ **Error Boundary** — Xử lý lỗi runtime với nút thử lại
 
 ### 🏗️ Kiến Trúc
@@ -132,22 +133,23 @@ Dự án này được phát triển như một phần trong hồ sơ ứng tuy�
 ```
 src/
 ├── App.jsx                    # Component gốc + điều phối layout
-├── main.jsx                   # Entry point, khởi tạo Lenis + GSAP
+├── main.jsx                   # React
 ├── components/
 │   ├── EmptyState/            # Trạng thái không tìm thấy + nút reset
 │   ├── ErrorBoundary/         # Bắt lỗi runtime
 │   ├── Footer/                # Chân trang
 │   ├── Header/                # Header sticky + chọn ngôn ngữ
-│   ├── Hero/                  # Hero section + animated counter
-│   ├── MouseSpotlight/        # Spotlight theo chuột
+│   ├── Hero/                  # Taipei SVG
 │   ├── Pagination/            # Phân trang với first/last/jump
 │   ├── ScholarshipGrid/       # Grid layout + card học bổng
 │   ├── SearchFilters/         # Thanh tìm kiếm + bộ lọc
-│   └── Skeleton/              # Card skeleton loading
+│   └── Details.jsx            # Compare · So sánh · 比較 · 比较
 ├── context/
 │   ├── FavoritesContext.jsx   # State yêu thích (localStorage)
 │   └── LanguageContext.jsx    # State ngôn ngữ + tự động phát hiện
 ├── data/
+│   ├── rounds.js              # 2027
+│   ├── interface.js           # VI · EN · 繁 · 简
 │   ├── i18n.json              # Dữ liệu dịch 4 ngôn ngữ
 │   └── scholarships.json      # Dữ liệu học bổng
 ├── hooks/
@@ -162,11 +164,7 @@ src/
 |-----------|----------|
 | React 18 | UI Framework |
 | Vite 5 | Build tool siêu nhanh |
-| GSAP 3 + ScrollTrigger | Animation cuộn trang (scrub, parallax) |
-| Framer Motion 11 | Animation component (spring, gesture) |
-| Lenis | Smooth scroll với easing tùy chỉnh |
 | CSS Modules | Scoped CSS, không xung đột |
-| Three.js | Dự phòng cho tính năng 3D tương lai |
 
 ### 🚀 Khởi Động Nhanh
 
@@ -192,15 +190,12 @@ npm run preview      # Xem trước bản production
 ### ✨ 核心功能
 
 - 🔍 **智能搜索** — 按大学名称、奖学金、机构搜索，支持无重音搜索
-- 🎛️ **多维度筛选** — 按学历（副学士→博士）、奖学金类型（政府/大学/机构）、资助范围（全额/部分）筛选
+- 按学历、机构、资助类型和招生状态筛选。可同时比较三项，时间以台湾时间为准。
 - 🌐 **多语言** — 支持4种语言：越南语、英语、简体中文、繁體中文
-- ❤️ **收藏功能** — 将喜爱的奖学金保存到 localStorage，带有心形动画
+- 在浏览器中收藏并从页首查看。
 - 📄 **分页导航** — 支持跳转页码、首页/末页按钮
-- ✨ **流畅动画** — GSAP ScrollTrigger 视差、Framer Motion 弹性动画、Lenis 平滑滚动
-- 🖱️ **鼠标聚光灯** — 鼠标跟随径向渐变聚光灯效果
 - 📱 **响应式设计** — 兼容手机、平板、桌面端
 - ♿ **无障碍访问** — ARIA 标签、屏幕阅读器支持、键盘导航
-- 🌙 **骨架屏加载** — 数据加载时的闪烁动画
 - ⚠️ **错误边界** — 运行时错误优雅处理，支持重试
 
 ### 🏗️ 架构
@@ -208,22 +203,23 @@ npm run preview      # Xem trước bản production
 ```
 src/
 ├── App.jsx                    # 根组件 + 布局编排
-├── main.jsx                   # 入口，Lenis + GSAP 初始化
+├── main.jsx                   # React
 ├── components/
 │   ├── EmptyState/            # 无结果状态 + 重置按钮
 │   ├── ErrorBoundary/         # 运行时错误捕获
 │   ├── Footer/                # 页脚
 │   ├── Header/                # 粘性头部 + 语言切换
-│   ├── Hero/                  # 英雄区 + 动画计数器
-│   ├── MouseSpotlight/        # 鼠标跟随聚光灯
+│   ├── Hero/                  # Taipei SVG
 │   ├── Pagination/            # 分页（首页/末页/跳转）
 │   ├── ScholarshipGrid/       # 网格布局 + 奖学金卡片
 │   ├── SearchFilters/         # 搜索栏 + 多维筛选
-│   └── Skeleton/              # 骨架屏加载卡片
+│   └── Details.jsx            # Compare · So sánh · 比較 · 比较
 ├── context/
 │   ├── FavoritesContext.jsx   # 收藏状态（localStorage）
 │   └── LanguageContext.jsx    # 语言状态 + 自动检测
 ├── data/
+│   ├── rounds.js              # 2027
+│   ├── interface.js           # VI · EN · 繁 · 简
 │   ├── i18n.json              # 四语翻译数据
 │   └── scholarships.json      # 奖学金数据集
 ├── hooks/
@@ -238,11 +234,7 @@ src/
 |-----------|----------|
 | React 18 | UI 框架 |
 | Vite 5 | 超快构建工具 |
-| GSAP 3 + ScrollTrigger | 滚动动画（擦除、视差） |
-| Framer Motion 11 | 组件动画（弹性、手势） |
-| Lenis | 自定义缓动平滑滚动 |
 | CSS Modules | 作用域 CSS，无冲突 |
-| Three.js | 预留给未来 3D 功能 |
 
 ### 🚀 快速开始
 
@@ -268,15 +260,12 @@ npm run preview      # 预览生产版本
 ### ✨ 核心功能
 
 - 🔍 **智慧搜尋** — 按大學名稱、獎學金、機構搜尋，支援無重音符號搜尋
-- 🎛️ **多維度篩選** — 按學歷（副學士→博士）、獎學金類型（政府/大學/機構）、補助範圍（全額/部分）篩選
+- 按學位、機構、補助類別及招生狀態篩選。可同時比較三項，時間以臺灣時間為準。
 - 🌐 **多語言** — 支援4種語言：越南語、英語、簡體中文、繁體中文
-- ❤️ **收藏功能** — 將喜愛的獎學金儲存至 localStorage，帶有愛心動畫
+- 在瀏覽器中收藏，從頁首查看。
 - 📄 **分頁導航** — 支援跳轉頁碼、首頁/末頁按鈕
-- ✨ **流暢動畫** — GSAP ScrollTrigger 視差、Framer Motion 彈性動畫、Lenis 平滑捲動
-- 🖱️ **滑鼠聚光燈** — 滑鼠跟隨徑向漸層聚光燈效果
 - 📱 **響應式設計** — 相容手機、平板、桌面端
 - ♿ **無障礙存取** — ARIA 標籤、螢幕閱讀器支援、鍵盤導航
-- 🌙 **骨架屏載入** — 資料載入時的閃爍動畫
 - ⚠️ **錯誤邊界** — 執行時期錯誤優雅處理，支援重試
 
 ### 🏗️ 架構
@@ -284,22 +273,23 @@ npm run preview      # 预览生产版本
 ```
 src/
 ├── App.jsx                    # 根元件 + 佈局編排
-├── main.jsx                   # 入口，Lenis + GSAP 初始化
+├── main.jsx                   # React
 ├── components/
 │   ├── EmptyState/            # 無結果狀態 + 重置按鈕
 │   ├── ErrorBoundary/         # 執行時期錯誤捕獲
 │   ├── Footer/                # 頁腳
 │   ├── Header/                # 黏性頭部 + 語言切換
-│   ├── Hero/                  # 英雄區 + 動畫計數器
-│   ├── MouseSpotlight/        # 滑鼠跟隨聚光燈
+│   ├── Hero/                  # Taipei SVG
 │   ├── Pagination/            # 分頁（首頁/末頁/跳轉）
 │   ├── ScholarshipGrid/       # 網格佈局 + 獎學金卡片
 │   ├── SearchFilters/         # 搜尋欄 + 多維篩選
-│   └── Skeleton/              # 骨架屏載入卡片
+│   └── Details.jsx            # Compare · So sánh · 比較 · 比较
 ├── context/
 │   ├── FavoritesContext.jsx   # 收藏狀態（localStorage）
 │   └── LanguageContext.jsx    # 語言狀態 + 自動偵測
 ├── data/
+│   ├── rounds.js              # 2027
+│   ├── interface.js           # VI · EN · 繁 · 简
 │   ├── i18n.json              # 四語翻譯資料
 │   └── scholarships.json      # 獎學金資料集
 ├── hooks/
@@ -314,11 +304,7 @@ src/
 |-----------|----------|
 | React 18 | UI 框架 |
 | Vite 5 | 超快建構工具 |
-| GSAP 3 + ScrollTrigger | 捲動動畫（擦除、視差） |
-| Framer Motion 11 | 元件動畫（彈性、手勢） |
-| Lenis | 自訂緩動平滑捲動 |
 | CSS Modules | 作用域 CSS，無衝突 |
-| Three.js | 預留給未來 3D 功能 |
 
 ### 🚀 快速開始
 
@@ -341,7 +327,7 @@ GitHub: [DuyTai2003/taiwan-scholarship-finder](https://github.com/DuyTai2003/tai
 
 <div align="center">
 
-Built with ❤️ using React 18, Vite 5, GSAP 3, Framer Motion 11 — May 2026
+Built with ❤️ using React 18, Vite 5 and Vitest
 
 MIT License © 2026 Nguyen Truong Duy
 

@@ -1,102 +1,16 @@
-.hero {
-  background: transparent;
-  color: var(--navy);
-  padding: 54px 24px 46px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.hero { padding:57px 0 106px; background:#faf4e6 url('../../assets/taipei.svg') right bottom / auto 100% no-repeat }
+.hero h1 { max-width:57%; font:bold clamp(44px,4.55vw,76px)/1.13 Georgia,"Times New Roman",serif; letter-spacing:-.045em; text-wrap:balance }
+.hero em { font-style:normal; color:#bf4e32; white-space:nowrap }
+.hero p { margin-top:18px; max-width:min(47%,430px); font-size:17px; color:#385954; text-wrap:balance }
+@media(min-width:1650px){.hero { background-position:right bottom; background-color:#faf4e6 }}
+@media(max-width:1180px){.hero { background-size:75% auto; padding:42px 0 92px }}
+@media(max-width:810px){
+  .hero { padding:30px 0 126px; background-size:auto 78%; background-position:calc(100% + 45px) bottom }
+  .hero h1 { font-size:42px }
+  .hero p { max-width:45%; font-size:15px }
 }
-
-.glowPulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  height: 200px;
-  background: radial-gradient(ellipse, rgba(245,166,35,0.18) 0%, transparent 70%);
-  animation: glow 2.5s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes glow {
-  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
-}
-
-.floatingEmoji1, .floatingEmoji2 {
-  position: absolute;
-  font-size: 40px;
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-.floatingEmoji1 {
-  top: 20px;
-  right: 40px;
-}
-
-.floatingEmoji2 {
-  bottom: 15px;
-  left: 40px;
-}
-
-.hero h1 {
-  font-size: clamp(1.7rem, 5vw, 2.6rem);
-  margin-bottom: 12px;
-  line-height: 1.2;
-  font-weight: 800;
-  position: relative;
-  z-index: 1;
-  color: var(--navy);
-}
-
-.hero h1 span {
-  color: var(--red);
-}
-
-.hero p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  max-width: 520px;
-  margin: 0 auto 30px;
-  line-height: 1.6;
-  position: relative;
-  z-index: 1;
-}
-
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
-}
-
-.stat {
-  text-align: center;
-}
-
-.statNum {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--red);
-}
-
-.statLabel {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-@media (max-width: 600px) {
-  .stats {
-    gap: 16px;
-  }
-  .glowPulse {
-    width: 300px;
-    height: 120px;
-  }
+@media(max-width:600px){
+  .hero { background-size:115% auto; background-position:right bottom; padding:22px 0 39vw }
+  .hero h1 { font-size:clamp(30px,8.5vw,44px); max-width:100%; line-height:1.1; text-wrap:initial }
+  .hero p { max-width:100%; margin-top:9px; font-size:14px; text-wrap:initial }
 }

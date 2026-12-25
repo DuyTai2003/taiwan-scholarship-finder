@@ -12,12 +12,13 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
 
   const goTo = (page) => {
     onPageChange(page);
-    window.scrollTo({ top: 400, behavior: 'smooth' });
+    document.getElementById('content-start')?.focus();
+    document.getElementById('content-start')?.scrollIntoView();
   };
 
   const pages = [];
   for (let i = 1; i <= totalPages; i++) {
-    if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
       pages.push(i);
     } else if (pages[pages.length - 1] !== '...') {
       pages.push('...');
@@ -55,7 +56,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
           <span key={`dots${i}`} className={styles.dots}>...</span>
         ) : (
           <button
-            key={p}
+            key={p} aria-current={currentPage === p ? 'page' : undefined}
             className={`${styles.pageBtn} ${p === currentPage ? styles.pageBtnActive : ''}`}
             onClick={() => goTo(p)}
           >

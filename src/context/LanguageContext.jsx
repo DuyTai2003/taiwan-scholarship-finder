@@ -1,10 +1,14 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 
+import { labels } from '../data/interface';
+
 const LanguageContext = createContext();
 
 function detectLanguage() {
-  const saved = localStorage.getItem('prefLang');
-  if (saved) return saved;
+  try {
+    const saved = localStorage.getItem('prefLang');
+    if (Object.hasOwn(labels, saved)) return saved;
+  } catch { /* Browser storage disabled */ }
   const lang = navigator.language || navigator.userLanguage || '';
   if (lang.includes('vi')) return 'vi';
   if (lang.includes('zh-CN')) return 'zh-CN';
@@ -15,13 +19,18 @@ function detectLanguage() {
 export function LanguageProvider({ children }) {
   const [currentLang, setCurrentLang] = useState(detectLanguage);
 
+  useEffect(() => {
+    document.documentElement.lang = currentLang;
+    document.title = labels[currentLang].logoText + ' | Taiwan Scholarship Finder';
+  }, [currentLang]);
+
   const setLang = (lang) => {
     setCurrentLang(lang);
-    localStorage.setItem('prefLang', lang);
+    try { localStorage.setItem('prefLang', lang); } catch { /* Session only */ }
   };
 
   return (
-    <LanguageContext.Provider value={{ currentLang, setLang }}>
+    <LanguageContext.Provider value={{ currentLang, setLang, t: labels[currentLang] }}>
       {children}
     </LanguageContext.Provider>
   );
